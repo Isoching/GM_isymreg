@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Zhao
     given-names: Yuanjing
-version: 2.0.1
+version: 2.0.2
 date-released: "2026-08-25"
 repository-code: "https://github.com/Isoching/GM_isymreg"
 url: "https://github.com/Isoching/GM_isymreg"

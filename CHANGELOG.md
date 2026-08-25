@@ -4,6 +4,8 @@ All notable public-release changes will be recorded in this file.
 
 ## Unreleased
 
+## [2.0.2] - 2026-08-25
+
 - Recorded Yuanjing Zhao as the ISYMREG project author and maintainer in the
   README, authorship record, citation metadata, and provenance notice.
 
