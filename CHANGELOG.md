@@ -4,6 +4,9 @@ All notable public-release changes will be recorded in this file.
 
 ## Unreleased
 
+- Recorded Yuanjing Zhao as the ISYMREG project author and maintainer in the
+  README, authorship record, citation metadata, and provenance notice.
+
 ## [2.0.1] - 2026-08-25
 
 - Replaced the incorrectly packaged ISAMO-style synthetic CU/SEC/CAPEX fixture with the six electrolysis surrogate examples distributed with GM1.0.

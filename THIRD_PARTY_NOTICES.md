@@ -6,6 +6,13 @@ The Git history preceding the ISYMREG refactor contains MATLAB symbolic-regressi
 
 Several files were subsequently renamed and modified during the ISYMREG refactor. Renaming, reorganising, or modifying a file does not by itself determine that the historical copyright or licence no longer applies.
 
+The ISYMREG project author and maintainer is **Yuanjing Zhao**. Original
+ISYMREG-specific contributions are attributed to Yuanjing Zhao unless a file
+or notice states otherwise. This attribution does not remove or supersede the
+historical third-party rights described above.
+
+Copyright (c) 2026 Yuanjing Zhao for original ISYMREG-specific contributions.
+
 Before public redistribution, the maintainers must:
 
 1. complete a file-level provenance review;

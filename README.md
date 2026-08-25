@@ -6,6 +6,11 @@ ISYMREG is a MATLAB engine for interpretable multigene symbolic regression. It e
 
 This repository contains the reusable symbolic-regression engine, its automated tests, and the six target-specific electrolysis surrogate examples distributed with GM1.0. The repository contains no Aspen or gPROMS model, has no techno-economic-analysis (TEA) dependency, and does not require any external process simulator to run the examples.
 
+**Project author and maintainer:** Yuanjing Zhao. Citation metadata are
+provided in `CITATION.cff`, and the scope of this attribution is recorded in
+`AUTHORS.md`. Copyright (c) 2026 Yuanjing Zhao for original ISYMREG-specific
+contributions.
+
 ## Main capabilities
 
 - Multigene symbolic regression with subtree mutation, subtree crossover, multigene crossover, elitism, and tournament selection.
@@ -189,5 +194,9 @@ The suite covers expression parsing and evaluation, tree metrics, protected node
 ## Release status, provenance, and licensing
 
 This repository is a public development snapshot of the ISYMREG engine. Formal distribution licensing and the associated file-level provenance review remain in preparation. The absence of a root `LICENSE` does not grant permission to redistribute the source under a permissive licence; see `THIRD_PARTY_NOTICES.md` for the current provenance record.
+
+ISYMREG-specific authorship is attributed to Yuanjing Zhao. This attribution
+identifies the project author and maintainer; it is not itself a software
+licence and does not supersede any applicable third-party rights.
 
 The pre-slim source history is retained in the maintainers' private archive. Application-specific data and generated results are intentionally excluded from this public engine repository.

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use ISYMREG, please cite the software using this metadata."
+title: "ISYMREG: Interpretable Multigene Symbolic Regression"
+type: software
+authors:
+  - family-names: Zhao
+    given-names: Yuanjing
+version: 2.0.1
+date-released: "2026-08-25"
+repository-code: "https://github.com/Isoching/GM_isymreg"
+url: "https://github.com/Isoching/GM_isymreg"
