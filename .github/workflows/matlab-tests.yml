@@ -1,0 +1,35 @@
+name: MATLAB R2021b tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: matlab-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Complete engine test suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up MATLAB R2021b
+        uses: matlab-actions/setup-matlab@v3
+        with:
+          release: R2021b
+
+      - name: Run tests
+        uses: matlab-actions/run-command@v3
+        with:
+          command: addpath(genpath(pwd)); results = runtests('tests'); disp(results); assertSuccess(results);

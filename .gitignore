@@ -1,0 +1,35 @@
+# macOS metadata
+.DS_Store
+**/.DS_Store
+
+# Local Python/Julia environments
+.venv*/
+
+# Python caches and bytecode
+**/__pycache__/
+*.py[cod]
+
+# MATLAB editor, autosave, and generated-code artefacts
+*.asv
+*.m~
+slprj/
+codegen/
+matlab_crash_dump.*
+java.log.*
+hs_err_pid*
+*.mex*
+*.log
+
+# Generated reports, benchmarks, and profiler outputs
+/Results/
+/artifacts/
+
+# Deterministic exports regenerated from the tracked MAT benchmark fixture
+/sample/isymreg_project_sample.csv
+/sample/isymreg_project_sample_decisions.csv
+/sample/isymreg_project_sample_singular_values.csv
+/sample/isymreg_project_sample_spearman.csv
+
+# Editor-specific settings
+.vscode/
+.idea/
