@@ -136,7 +136,8 @@ end
 
 function test_structural_signature_ignores_gene_order_and_constants(test_case)
 
-isr = isymreg_project_sample_config(isymreg_defaults(),'CU','test');
+isr = isymreg_electrolysis_sample_config( ...
+    isymreg_defaults(),'eH2O_PTJ_HTO','smoke');
 [first,first_canonical] = isymreg_structural_signature( ...
     isr,{'plus(x1,[1])','times(x2,x3)'});
 [second,second_canonical] = isymreg_structural_signature( ...
@@ -150,7 +151,7 @@ verifyNotEqual(test_case,first,third);
 
 end
 
-function test_project_sample_recovery_is_deterministic_and_test_isolated(test_case)
+function test_electrolysis_recovery_is_deterministic_and_test_isolated(test_case)
 
 random_seed = 20260815;
 first = isymreg_run(@(isr) sample_recovery_config(isr,0),random_seed);
@@ -243,7 +244,7 @@ end
 
 function isr = sample_recovery_config(isr,test_response_shift)
 
-isr = isymreg_project_sample_config(isr,'CU','test');
+isr = isymreg_electrolysis_sample_config(isr,'eH2O_PTJ_HTO','smoke');
 isr.userdata.ytest = isr.userdata.ytest+test_response_shift;
 isr.runcontrol.pop_size = 12;
 isr.runcontrol.num_gen = 3;

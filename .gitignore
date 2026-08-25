@@ -24,12 +24,6 @@ hs_err_pid*
 /Results/
 /artifacts/
 
-# Deterministic exports regenerated from the tracked MAT benchmark fixture
-/sample/isymreg_project_sample.csv
-/sample/isymreg_project_sample_decisions.csv
-/sample/isymreg_project_sample_singular_values.csv
-/sample/isymreg_project_sample_spearman.csv
-
 # Editor-specific settings
 .vscode/
 .idea/

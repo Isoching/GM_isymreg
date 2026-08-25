@@ -116,11 +116,11 @@ evaluation_strings = {'plus(sin(x1),times([0.5],cos(times([2],x1))))'};
 verifyEqual(test_case,fitness,0,'AbsTol',1e-12);
 verifyEmpty(test_case,isr.fitness.returnvalues{1});
 
-function test_project_sample_surrogate_smoke(test_case)
+function test_electrolysis_surrogate_smoke(test_case)
 
 random_state = rng;
 restore_random_state = onCleanup(@() rng(random_state));
-isr = isymreg_run(@isymreg_smoke_project_sample_config,42);
+isr = isymreg_run(@isymreg_smoke_electrolysis_config,42);
 model = isymreg_model_to_struct(isr,'selected',false,false,true);
 verifyTrue(test_case,isr.state.run_completed);
 verifyEqual(test_case,func2str(isr.fitness.fitfun),'isymreg_regression_fitness');
@@ -160,8 +160,8 @@ report_data.ensemble.selectors = {'valbest';'valbest'};
 report_data.uncertainty_confidence = 0.9;
 report_data.extrapolation_inputs = raw_test(1,1:end-1);
 report_data.extrapolation_inputs(1) = 1.25;
-report_data.external_comparison = struct('name','PySR project-sample baseline', ...
-    'engine','PySR','status','Not executed in unit test','dataset',isr.userdata.name, ...
+report_data.external_comparison = struct('name','Independent reference baseline', ...
+    'engine','Reference','status','Not executed in unit test','dataset',isr.userdata.name, ...
     'response',isr.nodes.output.name,'partition','Test','sample_count',size(raw_test,1), ...
     'r2',NaN,'original_rmse',NaN,'normalised_rmse',NaN,'model_scale_rmse',NaN, ...
     'response_range',NaN,'original_mae',NaN,'genes',NaN,'nodes',NaN,'complexity',NaN);
@@ -213,7 +213,7 @@ function test_ensemble_uncertainty(test_case)
 
 options = struct('pop_size',12,'num_gen',1,'runs',1,'timeout',Inf, ...
     'quiet',true,'parallel',false);
-ensemble = isymreg_train_ensemble(@isymreg_smoke_project_sample_config,[31 32],options);
+ensemble = isymreg_train_ensemble(@isymreg_smoke_electrolysis_config,[31 32],options);
 raw_data = ensemble.members{1}.userdata.raw_data(1:3,1:end-1);
 prediction = isymreg_predict_ensemble(ensemble,raw_data,0.9);
 verifySize(test_case,prediction.member_predictions,[3 2]);
@@ -230,7 +230,7 @@ function test_repeated_cross_validation(test_case)
 
 options = struct('folds',2,'repeats',1,'seed',71,'validation_fraction',0.2, ...
     'pop_size',10,'num_gen',1,'timeout',Inf,'parallel',false);
-report = isymreg_cross_validate(@isymreg_smoke_project_sample_config,options);
+report = isymreg_cross_validate(@isymreg_smoke_electrolysis_config,options);
 verifyEqual(test_case,height(report.metrics),2);
 verifyTrue(test_case,all(isfinite(report.metrics.TestRMSE)));
 verifyTrue(test_case,isfinite(report.summary.mean_test_rmse));

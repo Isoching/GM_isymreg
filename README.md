@@ -4,7 +4,7 @@
 
 ISYMREG is a MATLAB engine for interpretable multigene symbolic regression. It evolves nonlinear expression trees, fits their linear coefficients with regularised least squares, and selects a final model using validation performance, feasibility, complexity, and deterministic tie-breaks.
 
-This repository contains the reusable symbolic-regression engine, its automated tests, and a deterministic synthetic benchmark. Process-specific Aspen models, techno-economic calculations, green-methanol datasets, and previously generated reports are maintained outside the engine repository.
+This repository contains the reusable symbolic-regression engine, its automated tests, and the six target-specific electrolysis surrogate examples distributed with GM1.0. The repository contains no Aspen or gPROMS model, has no techno-economic-analysis (TEA) dependency, and does not require any external process simulator to run the examples.
 
 ## Main capabilities
 
@@ -40,7 +40,7 @@ where the nonlinear genes `g_1 ... g_M` are evolved expression trees and the coe
 | `nodefcn/` | Protected arithmetic, nonlinear, logical, and multivariate expression nodes |
 | `rules/` | Optional structural evolution rules |
 | `legacy/` | Optional interactive analysis and visualisation utilities retained for compatibility |
-| `sample/` | Deterministic synthetic project benchmark and optional PySR/stability runners |
+| `sample/` | Six compact electrolysis surrogate examples, their datasets, configurations, and batch runner |
 | `tests/` | Unit, integration, and end-to-end engine tests |
 
 Generated reports and benchmark outputs are written under `Results/`, which is intentionally excluded from version control.
@@ -54,8 +54,6 @@ Generated reports and benchmark outputs are written under `Results/`, which is i
 
 Core serial symbolic regression does not require the optional toolboxes when their corresponding features are disabled.
 
-The PySR comparison is an optional benchmark, not a dependency of the ISYMREG engine. Its pinned Python dependency is recorded in `sample/requirements-pysr.txt`.
-
 ## Quick start
 
 From the repository root:
@@ -63,8 +61,7 @@ From the repository root:
 ```matlab
 addpath(genpath(pwd));
 
-configuration = @(isr) isymreg_project_sample_config(isr,'CU','test');
-isr = isymreg_run(configuration,20260814);
+isr = isymreg_run(@(isr) eH2O_PTJ_HTO(isr,'smoke'),42);
 
 model = isymreg_model_to_struct(isr,'selected');
 audit = isymreg_get_test_audit(isr,'selected');
@@ -72,26 +69,35 @@ disp(model);
 disp(audit.metrics);
 ```
 
-The `test` profile uses a deliberately small search budget for installation checks. Use `quick`, `benchmark`, or `fair_budget` only when the corresponding computational cost is appropriate.
+The `smoke` profile uses a deliberately small search budget for installation checks. To exercise all six examples in sequence, run:
 
-## Canonical synthetic benchmark
+```matlab
+results = run_all_electrolysis_samples('smoke',42);
+```
 
-The tracked benchmark fixture is `sample/isymreg_project_sample.mat`. It contains 3,000 deterministic synthetic cases generated from a scrambled Sobol design:
+Use the `production` profile only when its larger computational budget is appropriate.
 
-- 1,920 training cases;
-- 480 validation cases;
-- 600 sealed test cases;
-- eight decision variables and seven derived features;
-- three responses labelled CU, SEC, and CAPEX proxy.
+## GM1.0 electrolysis sample suite
 
-The benchmark is a synthetic regression fixture. It is not a set of raw gPROMS simulations and must not be presented as physical-model validation data.
+The tracked sample suite restores the six small, target-specific surrogate-modelling cases from GM1.0. Every case uses three inputs and one response. The tabulated partition sizes are deterministic train/validation/sealed-test counts:
 
-Regenerate the fixture and sampling audit with:
+| Sample configuration | Inputs | Response | Rows | Train / validation / test |
+|---|---|---|---:|---:|
+| `eCO2_VTU_FE` | eCO2R gas flow, temperature, cell voltage | Faradaic efficiency | 41 | 29 / 6 / 6 |
+| `eCO2_VTU_J` | eCO2R gas flow, temperature, cell voltage | Current density | 41 | 29 / 6 / 6 |
+| `eCO2_VTU_SPCE` | eCO2R gas flow, temperature, cell voltage | Single-pass conversion efficiency | 41 | 29 / 6 / 6 |
+| `eH2O_PTJ_FE` | WE pressure, temperature, current density | Faradaic efficiency | 16 | 11 / 3 / 2 |
+| `eH2O_PTJ_HTO` | WE pressure, temperature, current density | Hydrogen crossover to oxygen (HTO) | 54 | 38 / 8 / 8 |
+| `eH2O_PTJ_V` | WE pressure, temperature, current density | Cell voltage | 32 | 22 / 5 / 5 |
+
+These are six response-specific uses of the same ISYMREG symbolic-regression engine, not six different regression algorithms. They provide compact examples of configuration, deterministic splitting, train-only scaling, model fitting, and sealed-test auditing. They are not ISAMO CU/SEC/CAPEX data, and they do not constitute Aspen, gPROMS, or TEA validation.
+
+Run any one configuration directly, or run the complete suite:
 
 ```matlab
 addpath(genpath(pwd));
-isymreg_generate_project_sample(fullfile(pwd,'sample'));
-isymreg_generate_figure_2(fullfile(pwd,'Results','sample_benchmark'));
+isr = isymreg_run(@(isr) eCO2_VTU_FE(isr,'smoke'),42);
+results = run_all_electrolysis_samples('smoke',42);
 ```
 
 ## Configuration
@@ -168,17 +174,6 @@ files = isymreg_model_report(isr,'selected',report_base,true);
 
 The output directory is generated locally and is not tracked by Git.
 
-## Optional benchmarks
-
-The scripts in `sample/` support:
-
-- a fixed-budget ISYMREG project-sample run;
-- an optional comparison with PySR;
-- paired wall-clock sensitivity runs;
-- training-only stability and diversity-recovery experiments.
-
-These experiments are not required to use the engine. Generated benchmark results must be interpreted for their exact dataset, seed, operator set, and computational budget; they do not establish universal superiority over another symbolic-regression method.
-
 ## Verification
 
 Run the complete engine test suite from the repository root:
@@ -189,7 +184,7 @@ results = runtests('tests');
 assertSuccess(results);
 ```
 
-The suite covers expression parsing and evaluation, tree metrics, protected nodes, deterministic splitting, scaling, regression fitting, model selection, test isolation, constraints, refinement, environmental selection, diversity recovery, multi-output regression, active learning, reports, ensembles, repeated cross-validation, and the canonical synthetic benchmark.
+The suite covers expression parsing and evaluation, tree metrics, protected nodes, deterministic splitting, scaling, regression fitting, model selection, test isolation, constraints, refinement, environmental selection, diversity recovery, multi-output regression, active learning, reports, ensembles, repeated cross-validation, and the six electrolysis sample configurations.
 
 ## Release status, provenance, and licensing
 
